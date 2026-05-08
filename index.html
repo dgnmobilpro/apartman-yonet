@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#c9a96e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ApartmanYönet">
+  <link rel="manifest" href="./manifest.json">
+  <title>ApartmanYönet</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: #0f1117;
+      color: #e8e8e8;
+      font-family: 'Georgia', serif;
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0f1117 100%);
+      border-bottom: 1px solid #2a2f3e;
+      padding: 16px 20px 12px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .brand { font-size: 20px; font-weight: 700; color: #c9a96e; letter-spacing: 1px; }
+    .brand-sub { font-size: 11px; color: #555; margin-top: 2px; font-family: monospace; }
+
+    /* NAV */
+    #nav {
+      display: flex;
+      gap: 6px;
+      padding: 12px 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      background: #0f1117;
+      border-bottom: 1px solid #1a1f2e;
+      position: sticky; top: 65px; z-index: 99;
+    }
+    #nav::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      white-space: nowrap;
+      background: #1e2435;
+      color: #777;
+      font-weight: 500;
+      transition: all .2s;
+      flex-shrink: 0;
+    }
+    .nav-btn.active     { background: #c9a96e; color: #0f1117; font-weight: 700; }
+    .nav-btn.wa         { border: 1px solid #25d36633; color: #25d366; }
+    .nav-btn.wa.active  { background: #25d366; color: #fff; border-color: transparent; }
+
+    /* CONTENT */
+    #content { padding: 16px; max-width: 700px; margin: 0 auto; }
+
+    /* CARDS */
+    .card {
+      background: #1a1f2e;
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid #2a2f3e;
+      margin-bottom: 12px;
+    }
+    .section-title { font-weight: 700; color: #c9a96e; margin-bottom: 14px; font-size: 15px; }
+
+    /* GRID */
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 480px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+
+    /* ROW */
+    .row { display: flex; align-items: center; gap: 12px; }
+
+    /* TOOLBAR */
+    .toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+
+    /* DAIRE İKON */
+    .daire-ikon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+
+    /* INPUTS */
+    .inp {
+      width: 100%;
+      background: #0f1117;
+      border: 1px solid #2a2f3e;
+      border-radius: 8px;
+      color: #e8e8e8;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .inp:focus { border-color: #c9a96e55; }
+
+    .sel {
+      background: #1a1f2e;
+      border: 1px solid #2a2f3e;
+      border-radius: 8px;
+      color: #e8e8e8;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      outline: none;
+    }
+    .sel.w100 { width: 100%; }
+
+    .label { font-size: 11px; color: #666; margin-bottom: 5px; }
+
+    /* BUTTONS */
+    .btn-primary {
+      background: #c9a96e; color: #0f1117; border: none;
+      border-radius: 8px; padding: 9px 18px;
+      font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit;
+    }
+    .btn-sec {
+      background: #2a2f3e; color: #888; border: none;
+      border-radius: 8px; padding: 9px 18px;
+      font-weight: 600; font-size: 13px; cursor: pointer; font-family: inherit;
+    }
+    .btn-sm {
+      padding: 7px 14px; border-radius: 8px; border: none;
+      cursor: pointer; font-weight: 700; font-size: 12px; font-family: inherit;
+      flex-shrink: 0;
+    }
+    .btn-wa {
+      background: #25d36622; color: #25d366; border: 1px solid #25d36633;
+      border-radius: 8px; padding: 8px 14px;
+      font-weight: 700; font-size: 12px; cursor: pointer; font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn-wa-sm {
+      padding: 6px 12px; border-radius: 8px; text-decoration: none;
+      background: #25d36622; color: #25d366;
+      font-weight: 700; font-size: 12px; border: 1px solid #25d36633;
+      white-space: nowrap; flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">🏢 ApartmanYönet</div>
+    <div class="brand-sub">Bina Yönetim Sistemi</div>
+  </header>
+
+  <div id="nav"></div>
+  <div id="content"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
